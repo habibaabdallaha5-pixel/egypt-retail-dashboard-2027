@@ -9,7 +9,14 @@ from plotly.subplots import make_subplots
 
 MARGIN_TARGET = 24.0
 RATING_TARGET = 4.0
-DATA_PATH = Path(__file__).parent / "data" / "egypt_retail_sales.csv"
+BASE_DIR = Path(_file_).resolve().parent
+candidate_paths = [
+    BASE_DIR / "data" / "egypt_retail_sales.csv",
+    BASE_DIR / "data " / "egypt_retail_sales.csv",
+    BASE_DIR / " data" / "egypt_retail_sales.csv",
+    BASE_DIR / "egypt_retail_sales.csv",
+]
+DATA_PATH = next((p for p in candidate_paths if p.exists()), candidate_paths[0])
 
 st.set_page_config(page_title="Egypt Retail BI", page_icon="📊", layout="wide")
 
