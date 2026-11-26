@@ -9,7 +9,7 @@ from plotly.subplots import make_subplots
 
 MARGIN_TARGET = 24.0
 RATING_TARGET = 4.0
-BASE_DIR = Path(_ _file_ _).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent
 candidate_paths = [
     BASE_DIR / "data" / "egypt_retail_sales.csv",
     BASE_DIR / "data " / "egypt_retail_sales.csv",
