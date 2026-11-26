@@ -23,7 +23,12 @@ st.set_page_config(page_title="Egypt Retail BI", page_icon="📊", layout="wide"
 
 @st.cache_data
 def load_data():
-    return pd.read_csv(DATA_PATH, parse_dates=["Date"])
+    csv_files = list(BASE_DIR.rglob("*.csv"))
+    if not csv_files:
+        import subprocess, sys
+        subprocess.run([sys.executable, str(BASE_DIR / "generate_data.py")], check=True)
+        csv_files = list(BASE_DIR.rglob("*.csv"))
+    return pd.read_csv(csv_files[0], parse_dates=["Date"])
 
 
 def summarize(data, by):
